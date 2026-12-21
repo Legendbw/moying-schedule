@@ -1,0 +1,10 @@
+{
+  "appId": "com.moying.schedule",
+  "appName": "墨影课表",
+  "webDir": "www",
+  "backgroundColor": "#050507",
+  "android": {
+    "backgroundColor": "#050507",
+    "allowMixedContent": false
+  }
+}

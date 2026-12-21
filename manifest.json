@@ -1,0 +1,18 @@
+{
+  "name": "墨影课表 · 深色课程表",
+  "short_name": "墨影课表",
+  "description": "纯黑护眼深色主题课程表应用，支持 PDF 课表导入、预览修正、单双周切换与 JSON 备份。",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#050507",
+  "theme_color": "#050507",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
