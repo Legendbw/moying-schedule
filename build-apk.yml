@@ -1,0 +1,67 @@
+name: Build Android APK
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Setup JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Install dependencies & sync Capacitor
+        run: |
+          npm install
+          npx cap add android
+          npx cap sync android
+
+      - name: Build Debug APK
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: moying-schedule-debug-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+
+      - name: Publish APK to GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.2.0
+          name: 墨影课表 v1.2.0 · 问题修复版
+          body: |
+            ## 墨影课表 v1.2.0 · 深色主题学习助手（问题修复）
+
+            本次更新重点修复 PDF 课表导入相关的已知问题：
+
+            - 新增 **正方教务系统（Zhengfang）网格斜杠格式** 课表支持，支持一个单元格内多门课程
+            - 支持 `5-8周,10-16周` 多段周次、单/双周与 `第17周` 单周课程
+            - 按星期表头中点精确划分列边界，修复课程归错星期；合并窄单元格换行断词
+            - 加载官方 CJK CMap，修复未嵌入中文字库（STSong-Light / UniGB-UCS2-H）PDF 中文无法提取的问题，并带离线回退
+            - 自动保留课程备注（原周次、考试/考查、学分、集合地点/专项班），识别“实践课程 / 其他课程”说明
+            - 解析失败时给出明确提示并自动展开“粘贴文本解析 / JSON 导入”备用入口
+
+            点击下方 `app-debug.apk` 即可下载安装包（Android 手机直接安装）。
+          files: android/app/build/outputs/apk/debug/app-debug.apk
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
