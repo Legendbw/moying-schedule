@@ -1,4 +1,4 @@
-# 墨影课表 · 深色主题 PDF 导入课程表（Android / PWA 工程）
+# 墨影课表 · 深色主题学习助手（Android / PWA 工程）
 
 <p align="center">
   <a href="https://github.com/Legendbw/moying-schedule/releases/latest/download/app-debug.apk">
@@ -8,19 +8,20 @@
 
 > **安卓用户直接点击上方按钮即可下载安装包（`app-debug.apk`）**，也可以前往 [Releases 页面](https://github.com/Legendbw/moying-schedule/releases/latest) 下载最新版本。
 
-## 功能特性
-- **纯黑 OLED 护眼暗色主题**：深炭黑底色、高对比度文字、柔和主题色课程卡片区分不同科目，专为手机竖屏优化。
-- **周视图 / 日视图双模式**：支持周一至周日切换、节次与时间段标注、当前周次显示与切换、单双周标识、今日高亮、隐藏/显示周末与非本周课程。
-- **PDF 课表导入**：浏览器/WebView 内直接解析文字型 PDF（支持表格坐标识别与按行文本匹配），并提供**导入预览、勾选与手动修正确认**后再写入课表；同时提供**粘贴文本解析**与**示例识别结果**入口。
-- **完整课程管理**：新增、编辑、删除、冲突提示、自定义主题色与备注，自动本地持久化保存（`localStorage`）。
-- **实用工具**：JSON 导出/导入备份、自定义 1–12 节时间段、恢复示例课表与清空课程。
+## 核心四大底栏单元
+1. **课表**：纯黑 OLED 护眼暗色主题、周视图/日视图切换、当前周次与单双周标识、今日高亮、点击空白快速添课；右上角紧凑 `+` 与 `⋮` 更多菜单收纳 **PDF 课表导入（含预览与手动修正）**、**手动新增课程** 及 **设置与 JSON 备份导入/导出**。
+2. **番茄钟**：圆环大字号倒计时，支持专注 25m / 短休 5m / 长休 15m / 自定义时长（1–120m）、开始/暂停/重置、关联课程或自定义任务、今日与累计番茄数统计（`localStorage` 持久化）以及 Web Audio 提示音/静音开关。
+3. **每日待办**：按日期/今日视图管理待办事项，支持新增、编辑、删除、勾选完成、优先级标签（高/中/低）、可选关联课程与截止时间、全部/未完成/已完成筛选、一键清理已完成及顶部完成进度条。
+4. **备忘录**：卡片式深色笔记，支持新建、编辑、删除、关键词搜索、置顶/收藏排序、标签与 8 色标记、实时字数与更新时间显示。
+
+所有模块使用独立的 `localStorage` 键进行本地持久化保存（`moying_dark_schedule_v1`、`moying_pomo_v1`、`moying_todos_v1`、`moying_memos_v1`）。
 
 ## 打包为 Android APK（三种方式）
 
 ### 方式一：GitHub Actions 云端一键打包（无需本地安装 Android Studio）
 1. 在 GitHub 新建仓库，将本工程所有文件上传（包含 `.github/workflows/build-apk.yml`）。
 2. 打开仓库的 **Actions** 页面，选择 **Build Android APK** → 点击 **Run workflow**。
-3. 等待约 3–5 分钟构建完成后，在任务详情页底部 **Artifacts** 下载 `moying-schedule-debug-apk`，解压即可得到可安装的 `app-debug.apk`。
+3. 构建完成后在任务详情页底部 **Artifacts** 下载 `moying-schedule-debug-apk`，解压得到 `app-debug.apk`。
 
 ### 方式二：本地一键脚本打包（需已安装 Node.js 18+、JDK 17、Android SDK）
 - **macOS / Linux**：
@@ -28,13 +29,9 @@
   chmod +x build_apk.sh
   ./build_apk.sh
   ```
-- **Windows**：
-  双击运行 `build_apk.bat` 即可。
+- **Windows**：双击运行 `build_apk.bat`。
 
 构建完成后，APK 位于：`android/app/build/outputs/apk/debug/app-debug.apk`。
 
-> **提示**：如果你需要在完全无网的 Android WebView 中解析 PDF，可将 `pdf.min.js` 与 `pdf.worker.min.js`（版本 `3.11.174`）下载至 `www/vendor/` 目录，并将 `www/index.html` 中的 CDN 引用替换为本地路径后重新执行 `npx cap sync android`。
-
 ### 方式三：手机浏览器直接安装为 PWA（免打包）
-1. 将 `www/` 目录部署到任意静态 HTTPS 托管（如 GitHub Pages / Cloudflare Pages / Vercel）。
-2. 使用 Android Chrome 打开页面 → 右上角菜单 → **添加到主屏幕 / 安装应用**，即可获得接近原生全屏的深色课程表体验。
+将 `www/` 目录部署到任意 HTTPS 静态托管，使用 Android Chrome 打开后点击菜单中的**添加到主屏幕 / 安装应用**即可全屏使用。
